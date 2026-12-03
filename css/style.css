@@ -1,1 +1,589 @@
 /* Main stylesheet for Todo List Life Dashboard */
+
+/* =========================================================
+   CSS Custom Properties — colour tokens
+   Background: #0f172a  (dark navy)
+   Surface:    #1e293b  (widget card)
+   Text:       #e2e8f0  (primary — contrast vs #0f172a ≈ 15:1,  WCAG AA ✓)
+   Muted:      #94a3b8  (secondary — contrast vs #1e293b ≈ 4.6:1, WCAG AA ✓)
+   Accent:     #38bdf8  (interactive — contrast vs #1e293b ≈ 7.5:1, WCAG AA ✓)
+   Danger:     #f87171  (delete/error — contrast vs #1e293b ≈ 4.9:1, WCAG AA ✓)
+   ========================================================= */
+:root {
+  --color-bg:      #0f172a;
+  --color-surface: #1e293b;
+  --color-border:  #334155;
+  --color-text:    #e2e8f0;
+  --color-muted:   #94a3b8;
+  --color-accent:  #38bdf8;
+  --color-danger:  #f87171;
+  --color-success: #4ade80;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+
+  --font-size-base: 1rem;   /* resolves to 16 px — satisfies Requirement 12.2 */
+  --line-height:    1.6;    /* > 1.5 — improves readability */
+}
+
+/* =========================================================
+   Base reset + typography
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px; /* anchors rem units so they never fall below 16 px */
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base); /* ≥ 16 px — Requirement 12.2 */
+  line-height: var(--line-height);  /* ≥ 1.5 — readability */
+  background-color: var(--color-bg);
+  color: var(--color-text);         /* #e2e8f0 on #0f172a — ≈ 15:1 contrast, WCAG AA ✓ */
+  min-height: 100vh;
+}
+
+/* Headings scale cleanly while keeping accessible colour */
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+/* Secondary / helper text — #94a3b8 on #1e293b ≈ 4.6:1, WCAG AA ✓ */
+.text-muted {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   Widget base card — shared by all four sections
+   Requirement 12.1
+   ========================================================= */
+.widget {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.widget-title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 1rem;
+}
+
+/* =========================================================
+   Dashboard grid — four widgets in a responsive layout
+   Requirement 12.1, 12.4
+   ========================================================= */
+body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+/* =========================================================
+   Greeting widget
+   ========================================================= */
+.greeting-widget {
+  text-align: center;
+}
+
+#greeting-time {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+#greeting-date {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+
+#greeting-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-top: 0.5rem;
+}
+
+/* =========================================================
+   Focus Timer widget
+   ========================================================= */
+#timer-display {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
+               Consolas, monospace;
+  color: var(--color-text);
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.timer-btn {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+              color 0.15s ease;
+}
+
+.timer-btn:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #0f172a; /* dark text on light accent for contrast */
+}
+
+.timer-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Todos widget
+   ========================================================= */
+.todo-add-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.todo-input {
+  flex: 1 1 0;
+  min-width: 0; /* prevents flex overflow */
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.todo-input::placeholder {
+  color: var(--color-muted);
+}
+
+.todo-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.todo-add-btn {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  background-color: var(--color-accent);
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.todo-add-btn:hover {
+  opacity: 0.85;
+}
+
+.todo-add-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Task list */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg);
+}
+
+/* Toggle (complete) button */
+.task-toggle {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.task-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.task-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Task text */
+.task-text {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+/* Completed state — Requirement 8.2 */
+.complete .task-text {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.complete .task-toggle {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+/* Edit button hidden on complete tasks */
+.complete .task-edit {
+  display: none;
+}
+
+/* Shared style for task action buttons (edit, delete) */
+.task-edit,
+.task-delete {
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.task-edit:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.task-delete:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.task-edit:focus-visible,
+.task-delete:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Edit-mode row */
+.task-edit-input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.task-edit-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.task-save-btn,
+.task-cancel-btn {
+  flex-shrink: 0;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.task-save-btn:hover {
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.task-cancel-btn:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+/* =========================================================
+   Quick Links widget
+   Requirement 8.2, 12.1
+   ========================================================= */
+.links-add-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.link-input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.link-input::placeholder {
+  color: var(--color-muted);
+}
+
+.link-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.link-add-btn {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  background-color: var(--color-accent);
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.link-add-btn:hover {
+  opacity: 0.85;
+}
+
+.link-add-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Link button grid */
+.links-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+/* Individual link card */
+.link-item {
+  position: relative; /* anchors the delete button */
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-open {
+  padding: 0.4rem 2rem 0.4rem 0.75rem; /* right padding leaves room for delete × */
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-open:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
+.link-open:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Delete button — positioned in top-right corner of the link chip */
+.link-delete {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+  border: none;
+  border-left: 1px solid var(--color-border);
+  border-radius: 0 0.375rem 0.375rem 0;
+  background-color: transparent;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-delete:hover {
+  color: var(--color-danger);
+  background-color: rgba(248, 113, 113, 0.1);
+}
+
+.link-delete:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: -2px;
+}
+
+/* =========================================================
+   Storage warning banner — Requirement 3.5
+   Shown when localStorage is unavailable.
+   Amber background with dark text gives ≥ 4.5:1 contrast (WCAG AA ✓)
+   ========================================================= */
+#storage-warning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background-color: #d97706; /* amber-600 */
+  color: #0f172a;            /* dark navy — contrast vs amber ≈ 7:1, WCAG AA ✓ */
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+#storage-warning span {
+  flex: 1 1 0;
+}
+
+#storage-warning button {
+  flex-shrink: 0;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#storage-warning button:hover {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+#storage-warning button:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Timer completion alert banner — Requirement 5.7
+   Fixed bottom-right; green background with dark text
+   contrast #4ade80 on #0f172a ≈ 10:1, WCAG AA ✓
+   ========================================================= */
+#timer-alert {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  background-color: var(--color-success); /* #4ade80 */
+  color: #0f172a;                          /* dark navy — ≈ 10:1 contrast, WCAG AA ✓ */
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  line-height: 1.4;
+  max-width: 24rem;
+}
+
+#timer-alert span {
+  flex: 1 1 0;
+}
+
+#timer-alert button {
+  flex-shrink: 0;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#timer-alert button:hover {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+#timer-alert button:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+}
