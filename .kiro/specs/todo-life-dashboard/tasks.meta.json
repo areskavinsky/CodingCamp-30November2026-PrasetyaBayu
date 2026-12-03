@@ -1,0 +1,272 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create project file scaffold": [
+      {
+        "executionId": "9b99b52e-d167-465b-864f-0b03ded4e262",
+        "chatSessionId": "sess_6ab19718-693f-4c88-afdd-75f755e3b0c1",
+        "timestamp": 1796321900573
+      },
+      {
+        "executionId": "13e0c050-d15d-4767-b175-7dbfb5fa1d0f",
+        "chatSessionId": "sess_08bb5230-8fa1-46ca-8430-fa8da0edf6fd",
+        "timestamp": 1796322020968
+      },
+      {
+        "executionId": "13e0c050-d15d-4767-b175-7dbfb5fa1d0f",
+        "chatSessionId": "sess_08bb5230-8fa1-46ca-8430-fa8da0edf6fd",
+        "timestamp": 1796322103822
+      }
+    ],
+    "2. Write the HTML skeleton": [
+      {
+        "executionId": "af81c6d7-1672-4eed-900f-28550f923e68",
+        "chatSessionId": "sess_14d8a667-4480-4e90-a518-f80016555aa9",
+        "timestamp": 1796322145494
+      },
+      {
+        "executionId": "af81c6d7-1672-4eed-900f-28550f923e68",
+        "chatSessionId": "sess_14d8a667-4480-4e90-a518-f80016555aa9",
+        "timestamp": 1796322189315
+      }
+    ],
+    "2.1 Add document head, viewport meta, and stylesheet/script links": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322204778
+      }
+    ],
+    "2.2 Add Greeting widget markup": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322205592
+      }
+    ],
+    "2.3 Add Focus Timer widget markup": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322206872
+      }
+    ],
+    "2.4 Add To-Do List widget markup": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322207707
+      }
+    ],
+    "2.5 Add Quick Links widget markup": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322208253
+      }
+    ],
+    "3.1 Implement responsive grid layout for the four widget sections": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322209105
+      }
+    ],
+    "3.2 Apply typography, colour, and contrast styles": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322210101
+      }
+    ],
+    "3.3 Style individual widgets": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322210626
+      }
+    ],
+    "4.1 Write `Storage.init()`, `Storage.save()`, and `Storage.load()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322211341
+      }
+    ],
+    "4.2 Implement `Storage.showWarning()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322211723
+      }
+    ],
+    "4.4 Write property test for LocalStorage link round-trip": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322212570
+      }
+    ],
+    "5. Implement State object and ID generation helper": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322213028
+      }
+    ],
+    "6.1 Write `formatTime(date)`, `formatDate(date)`, and `getGreeting(hour)`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322213481
+      }
+    ],
+    "6.2 Write `Greeting.init()` and `Greeting.update()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322214201
+      }
+    ],
+    "7.1 Write `formatDisplay(seconds)` and declare timer internal state": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322214735
+      }
+    ],
+    "7.2 Write `Timer.tick()`, `Timer.start()`, `Timer.stop()`, and `Timer.reset()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322215622
+      }
+    ],
+    "7.3 Implement timer completion alert": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322216141
+      }
+    ],
+    "7.4 Write `Timer.init()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322216638
+      }
+    ],
+    "8. Checkpoint — Storage, Greeting, and Timer complete": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322218275
+      }
+    ],
+    "9.1 Write `Todos.add(text)`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322218886
+      }
+    ],
+    "9.4 Write `Todos.toggle(id)`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322221884
+      }
+    ],
+    "9.6 Write `Todos.startEdit(id)`, `Todos.confirmEdit(id, text)`, and `Todos.cancelEdit(id)`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322223447
+      }
+    ],
+    "9.9 Write `Todos.delete(id)`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322223986
+      }
+    ],
+    "9.11 Write `Todos.render()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322224630
+      }
+    ],
+    "9.12 Write `Todos.init()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322225330
+      }
+    ],
+    "10. Checkpoint — Todos module complete": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322225821
+      }
+    ],
+    "11.1 Write `normaliseUrl(raw)` and `QuickLinks.add(label, url)`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322226276
+      }
+    ],
+    "11.5 Write `QuickLinks.delete(id)`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322227417
+      }
+    ],
+    "11.7 Write `QuickLinks.render()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322227996
+      }
+    ],
+    "11.8 Write `QuickLinks.open(url)` and `QuickLinks.init()`": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322228437
+      }
+    ],
+    "12. Checkpoint — QuickLinks module complete": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322228878
+      }
+    ],
+    "13.1 Write the top-level IIFE and `init()` bootstrap function": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322230003
+      }
+    ],
+    "13.2 Write integration test for full task add → persist → reload cycle": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322230370
+      }
+    ],
+    "14. Final checkpoint — full test suite green": [
+      {
+        "executionId": "f2c4dc3d-b0c0-4340-8820-1c1f8109802c",
+        "chatSessionId": "sess_a7c73039-d261-4180-ab21-1bb38786d447",
+        "timestamp": 1796322230812
+      }
+    ]
+  }
+}

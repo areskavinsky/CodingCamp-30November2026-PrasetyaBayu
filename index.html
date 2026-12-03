@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Greeting Widget -->
+  <section id="greeting-section" class="widget">
+    <p id="greeting-text" class="greeting-text">Good Morning</p>
+    <h1 id="greeting-time" class="greeting-time">00:00</h1>
+    <p id="greeting-date" class="greeting-date">Monday, 1 January 2024</p>
+  </section>
+
+  <!-- Focus Timer Widget -->
+  <section id="timer-section" class="widget">
+    <h2 class="widget-title">Focus Timer</h2>
+    <div id="timer-display" class="timer-display">25:00</div>
+    <div class="timer-controls">
+      <button id="timer-start" class="timer-btn">Start</button>
+      <button id="timer-stop" class="timer-btn">Stop</button>
+      <button id="timer-reset" class="timer-btn">Reset</button>
+    </div>
+  </section>
+
+  <!-- To-Do List Widget -->
+  <section id="todo-section" class="widget">
+    <h2 class="widget-title">To-Do List</h2>
+    <div class="todo-add-form">
+      <input id="todo-input" class="todo-input" type="text" placeholder="Add a new task…" aria-label="New task description">
+      <button id="todo-add-btn" class="todo-add-btn">Add</button>
+    </div>
+    <ul id="todo-list" class="todo-list"></ul>
+  </section>
+
+  <!-- Quick Links Widget -->
+  <section id="links-section" class="widget">
+    <h2 class="widget-title">Quick Links</h2>
+    <div class="links-add-form">
+      <input id="link-label-input" class="link-input" type="text" placeholder="Label" aria-label="Link label">
+      <input id="link-url-input" class="link-input" type="text" placeholder="URL" aria-label="Link URL">
+      <button id="link-add-btn" class="link-add-btn">Add</button>
+    </div>
+    <div id="links-container" class="links-container"></div>
+  </section>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
