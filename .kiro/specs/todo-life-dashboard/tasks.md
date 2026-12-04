@@ -240,12 +240,12 @@ Build a standalone, single-page productivity dashboard using plain HTML, CSS, an
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 13. Wire everything together in `init()`
-  - [~] 13.1 Write the top-level IIFE and `init()` bootstrap function
+  - [ ] 13.1 Write the top-level IIFE and `init()` bootstrap function
     - Wrap all module definitions and `init()` in an IIFE that fires on `DOMContentLoaded`
     - `init()` calls in order: `Storage.init()`, `Greeting.init()`, `Timer.init()`, `Todos.init()`, `QuickLinks.init()`
     - _Requirements: 1.1, 1.3_
 
-  - [~] 13.2 Write integration test for full task add → persist → reload cycle
+  - [ ] 13.2 Write integration test for full task add → persist → reload cycle
     - Add tasks, serialise to a `localStorage` mock, reload state from mock, assert task list is identical (all fields, same order)
     - _Requirements: 3.1, 3.3_
 
@@ -253,7 +253,7 @@ Build a standalone, single-page productivity dashboard using plain HTML, CSS, an
     - Add links, serialise to a `localStorage` mock, reload, assert link list is identical (all fields, same order)
     - _Requirements: 3.2, 3.4_
 
-- [~] 14. Final checkpoint — full test suite green
+- [ ] 14. Final checkpoint — full test suite green
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

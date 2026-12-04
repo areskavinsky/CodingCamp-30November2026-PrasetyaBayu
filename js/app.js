@@ -90,14 +90,30 @@
 
   // ── Greeting module ────────────────────────────────────────────────────────
   const Greeting = {
+    // Challenge: custom name, persisted in Local Storage under 'tld_name'
+    name: '',
+
     update() {
       const now = new Date();
       document.getElementById('greeting-time').textContent = formatTime(now);
       document.getElementById('greeting-date').textContent = formatDate(now);
-      document.getElementById('greeting-text').textContent = getGreeting(now.getHours());
+      const base = getGreeting(now.getHours());
+      document.getElementById('greeting-text').textContent =
+        Greeting.name ? base + ', ' + Greeting.name + '!' : base;
     },
 
     init() {
+      Greeting.name = Storage.load('tld_name', '');
+      const nameInput = document.getElementById('name-input');
+      if (nameInput) nameInput.value = Greeting.name;
+      const saveBtn = document.getElementById('name-save-btn');
+      if (saveBtn && nameInput) {
+        saveBtn.addEventListener('click', () => {
+          Greeting.name = nameInput.value.trim();
+          Storage.save('tld_name', Greeting.name);
+          Greeting.update();
+        });
+      }
       Greeting.update();
       setInterval(Greeting.update, 60_000);
     }
@@ -191,8 +207,39 @@
   let editingId = null;
 
   const Todos = {
+    // Challenge: prevent duplicate tasks (case-insensitive, trimmed)
+    isDuplicate(text, excludeId) {
+      const needle = text.trim().toLowerCase();
+      return State.tasks.some(
+        t => t.id !== excludeId && t.text.trim().toLowerCase() === needle
+      );
+    },
+
+    showWarning(message) {
+      const el = document.getElementById('todo-warning');
+      if (!el) return;
+      el.textContent = message;
+      el.hidden = false;
+      clearTimeout(Todos._warnTimer);
+      Todos._warnTimer = setTimeout(() => { el.hidden = true; }, 3000);
+    },
+
+    // Challenge: sort tasks — unfinished first, then A–Z
+    sort() {
+      State.tasks.sort((a, b) => {
+        if (a.complete !== b.complete) return a.complete ? 1 : -1;
+        return a.text.toLowerCase().localeCompare(b.text.toLowerCase());
+      });
+      Storage.save('tld_tasks', State.tasks);
+      Todos.render();
+    },
+
     add(text) {
       if (text.trim() === '') return;
+      if (Todos.isDuplicate(text, null)) {
+        Todos.showWarning('That task is already on your list.');
+        return;
+      }
       const task = {
         id: generateId(),
         text: text.trim(),
@@ -220,6 +267,10 @@
 
     confirmEdit(id, text) {
       if (text.trim() === '') return;
+      if (Todos.isDuplicate(text, id)) {
+        Todos.showWarning('That task is already on your list.');
+        return;
+      }
       const task = State.tasks.find(t => t.id === id);
       if (!task) return;
       task.text = text.trim();
@@ -247,7 +298,7 @@
           // Edit-mode row
           return `<li data-id="${task.id}" class="task-item editing">
         <input class="task-edit-input" value="${task.text.replace(/"/g, '&quot;')}">
-        <button class="task-confirm-btn">Save</button>
+        <button class="task-save-btn">Save</button>
         <button class="task-cancel-btn">Cancel</button>
       </li>`;
         }
@@ -271,6 +322,11 @@
         Todos.add(document.getElementById('todo-input').value);
       });
 
+      // Bind sort button (challenge)
+      document.getElementById('todo-sort-btn').addEventListener('click', () => {
+        Todos.sort();
+      });
+
       // Bind add-form: Enter key on input
       document.getElementById('todo-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
@@ -288,7 +344,7 @@
           Todos.toggle(id);
         } else if (e.target.classList.contains('task-edit')) {
           Todos.startEdit(id);
-        } else if (e.target.classList.contains('task-confirm-btn')) {
+        } else if (e.target.classList.contains('task-save-btn')) {
           const input = li.querySelector('.task-edit-input');
           Todos.confirmEdit(id, input ? input.value : '');
         } else if (e.target.classList.contains('task-cancel-btn')) {

@@ -13,6 +13,10 @@
     <div id="greeting-time"></div>
     <div id="greeting-date"></div>
     <div id="greeting-text"></div>
+    <div class="name-form">
+      <input id="name-input" type="text" placeholder="Your name…" aria-label="Your name">
+      <button id="name-save-btn">Save Name</button>
+    </div>
   </section>
 
   <!-- Focus Timer Widget -->
@@ -32,6 +36,10 @@
     <div class="todo-add-form">
       <input id="todo-input" class="todo-input" type="text" placeholder="Add a new task…" aria-label="New task description">
       <button id="todo-add-btn" class="todo-add-btn">Add</button>
+    </div>
+    <div id="todo-warning" class="todo-warning" role="alert" hidden></div>
+    <div class="todo-toolbar">
+      <button id="todo-sort-btn" class="todo-sort-btn">Sort Tasks (A–Z)</button>
     </div>
     <ul id="todo-list" class="todo-list"></ul>
   </section>
